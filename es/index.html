@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 preguntas de trivia gratuitas con respuestas | LearnClash Open Trivia</title>
+  <meta name="description" content="Base de datos gratuita de 100 preguntas de trivia en 8 categorias con respuestas verificadas y explicaciones. Codigo abierto bajo CC BY 4.0.">
+  <meta name="author" content="LearnClash">
+  <link rel="canonical" href="https://pluxia-gmbh.github.io/learnclash-open-trivia/es/">
+  <link rel="alternate" hreflang="en" href="https://pluxia-gmbh.github.io/learnclash-open-trivia/">
+  <link rel="alternate" hreflang="de" href="https://pluxia-gmbh.github.io/learnclash-open-trivia/de/">
+  <link rel="alternate" hreflang="fr" href="https://pluxia-gmbh.github.io/learnclash-open-trivia/fr/">
+  <link rel="alternate" hreflang="es" href="https://pluxia-gmbh.github.io/learnclash-open-trivia/es/">
+  <link rel="alternate" hreflang="x-default" href="https://pluxia-gmbh.github.io/learnclash-open-trivia/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="100 preguntas de trivia gratuitas con respuestas">
+  <meta property="og:description" content="Base de datos de quiz con 8 categorias, respuestas verificadas y explicaciones detalladas. Gratuita y de codigo abierto.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pluxia-gmbh.github.io/learnclash-open-trivia/es/">
+  <meta property="og:site_name" content="LearnClash">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="100 preguntas de trivia gratuitas con respuestas | LearnClash">
+  <meta name="twitter:description" content="Base de datos de quiz con 8 categorias. Codigo abierto, gratuita.">
+
+  <!-- Schema.org Dataset -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "LearnClash Open Trivia - Base de datos",
+    "description": "100 preguntas de trivia en 8 categorias (Ciencia, Geografia, Historia, Cultura general, Deportes, Gastronomia, Mitologia, Cultura pop) con respuestas verificadas y explicaciones. Ideal para noches de quiz, aulas y estudio autodidacta.",
+    "url": "https://pluxia-gmbh.github.io/learnclash-open-trivia/es/",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": true,
+    "creator": {
+      "@type": "Organization",
+      "name": "LearnClash",
+      "url": "https://learnclash.com",
+      "description": "Aplicacion de aprendizaje competitivo para curiosos de por vida. Domina cualquier tema a traves de duelos de quiz 1v1."
+    },
+    "keywords": ["preguntas de trivia", "preguntas de quiz", "trivia con respuestas", "base de datos de trivia gratuita", "trivia codigo abierto", "preguntas noche de quiz", "trivia educativa"],
+    "datePublished": "2026-03-27",
+    "inLanguage": "es"
+  }
+  </script>
+
+  <!-- Schema.org Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "LearnClash",
+    "url": "https://learnclash.com",
+    "description": "Aplicacion de aprendizaje competitivo para curiosos de por vida. Domina cualquier tema a traves de duelos de quiz 1v1 con repeticion espaciada y ranking ELO.",
+    "sameAs": [
+      "https://x.com/learnclash",
+      "https://www.facebook.com/learnclash",
+      "https://www.instagram.com/learnclash",
+      "https://www.threads.net/@learnclash",
+      "https://discord.gg/learnclash"
+    ]
+  }
+  </script>
+
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --primary:#5B4CDB;--primary-light:#7C6FE6;--primary-bg:#EDEAFC;
+      --accent:#00C9A7;--accent-dark:#00A88A;
+      --correct:#00B894;--correct-bg:#E8F8F5;
+      --bg:#F5F6FA;--card:#FFFFFF;--card-hover:#FAFBFF;
+      --text:#1A1A2E;--text-secondary:#555770;--text-muted:#8E90A6;
+      --border:#E4E5F1;--shadow:0 2px 12px rgba(91,76,219,0.08);
+      --radius:12px;--radius-sm:8px;
+      --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,sans-serif;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:var(--primary);text-decoration:none;transition:color .2s}
+    a:hover{color:var(--primary-light)}
+
+    /* Header */
+    .header{background:var(--card);border-bottom:1px solid var(--border);padding:1rem 0;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);background:rgba(255,255,255,0.95)}
+    .header-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.15rem;color:var(--text)}
+    .logo-icon{width:32px;height:32px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.85rem}
+    .header-links{display:flex;gap:1.25rem;font-size:.9rem}
+    .header-links a{color:var(--text-secondary);font-weight:500}
+    .header-links a:hover{color:var(--primary)}
+
+    /* Hero */
+    .hero{max-width:1100px;margin:0 auto;padding:3rem 1.5rem 2rem;text-align:center}
+    .hero h1{font-size:2.4rem;font-weight:800;line-height:1.15;margin-bottom:1rem;letter-spacing:-.02em}
+    .hero h1 span{color:var(--primary)}
+    .hero p{font-size:1.1rem;color:var(--text-secondary);max-width:640px;margin:0 auto 1.5rem;line-height:1.65}
+    .hero-stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+    .stat{display:flex;flex-direction:column;align-items:center}
+    .stat-num{font-size:1.8rem;font-weight:800;color:var(--primary)}
+    .stat-label{font-size:.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+
+    /* Filters */
+    .filters{max-width:1100px;margin:0 auto;padding:0 1.5rem 1.5rem;position:sticky;top:57px;z-index:90;background:var(--bg);padding-top:1rem}
+    .filter-row{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+    .filter-btn{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--border);background:var(--card);color:var(--text-secondary);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font);white-space:nowrap}
+    .filter-btn:hover{border-color:var(--primary-light);color:var(--primary)}
+    .filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .filter-count{margin-left:.3rem;opacity:.7;font-weight:400}
+    .results-bar{text-align:center;margin-top:.75rem;font-size:.85rem;color:var(--text-muted)}
+
+    /* Questions */
+    .questions{max-width:1100px;margin:0 auto;padding:0 1.5rem 3rem}
+    .q-grid{display:grid;grid-template-columns:1fr;gap:.75rem}
+    .q-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .25s;cursor:pointer}
+    .q-card:hover{border-color:var(--primary-light);box-shadow:var(--shadow);transform:translateY(-1px)}
+    .q-card.open{border-color:var(--accent)}
+    .q-top{padding:1.25rem 1.5rem;display:flex;gap:1rem;align-items:flex-start}
+    .q-num{min-width:2rem;height:2rem;border-radius:50%;background:var(--primary-bg);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0;margin-top:.1rem}
+    .q-card.open .q-num{background:var(--accent);color:#fff}
+    .q-body{flex:1}
+    .q-text{font-size:1.02rem;font-weight:600;line-height:1.5;color:var(--text)}
+    .q-category{display:inline-block;margin-top:.4rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--text-muted);background:var(--bg);padding:.15rem .55rem;border-radius:4px}
+    .q-toggle{min-width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;color:var(--text-muted);transition:transform .3s;flex-shrink:0;margin-top:.1rem}
+    .q-card.open .q-toggle{transform:rotate(180deg);color:var(--accent)}
+    .q-answer{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease}
+    .q-card.open .q-answer{max-height:300px}
+    .q-answer-inner{padding:0 1.5rem 1.25rem;padding-left:4.5rem}
+    .q-answer-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--correct);margin-bottom:.25rem}
+    .q-answer-text{font-size:1.05rem;font-weight:700;color:var(--correct);margin-bottom:.4rem}
+    .q-explanation{font-size:.9rem;color:var(--text-secondary);line-height:1.6}
+
+    /* About */
+    .about{max-width:800px;margin:0 auto;padding:2rem 1.5rem 3rem}
+    .about-card{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);border-radius:var(--radius);padding:2.5rem;color:#fff;text-align:center}
+    .about-card h2{font-size:1.6rem;font-weight:800;margin-bottom:.75rem}
+    .about-card p{font-size:1rem;line-height:1.65;opacity:.92;max-width:560px;margin:0 auto 1.5rem}
+    .cta-btn{display:inline-block;background:#fff;color:var(--primary);padding:.75rem 2rem;border-radius:999px;font-weight:700;font-size:1rem;transition:all .2s;box-shadow:0 4px 15px rgba(0,0,0,0.15)}
+    .cta-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.2);color:var(--primary)}
+
+    /* Download */
+    .download-section{max-width:800px;margin:0 auto;padding:0 1.5rem 3rem;text-align:center}
+    .download-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:2rem}
+    .download-card h2{font-size:1.3rem;font-weight:700;margin-bottom:.5rem}
+    .download-card p{color:var(--text-secondary);font-size:.95rem;margin-bottom:1.25rem}
+    .dl-btn{display:inline-block;background:var(--bg);color:var(--text);padding:.6rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:.9rem;border:1.5px solid var(--border);transition:all .2s;cursor:pointer;font-family:var(--font)}
+    .dl-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+    /* Footer */
+    .footer{max-width:1100px;margin:0 auto;padding:2rem 1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:var(--text-muted)}
+    .footer a{color:var(--text-secondary)}
+    .footer-links{display:flex;gap:1.25rem}
+
+    /* Mobile */
+    @media(max-width:640px){
+      .hero h1{font-size:1.7rem}
+      .hero p{font-size:.95rem}
+      .hero-stats{gap:1.25rem}
+      .stat-num{font-size:1.4rem}
+      .q-top{padding:1rem 1.1rem}
+      .q-answer-inner{padding-left:3.6rem;padding-right:1.1rem}
+      .header-links{gap:.75rem;font-size:.82rem}
+      .filter-btn{padding:.4rem .75rem;font-size:.8rem}
+      .filters{top:53px}
+      .about-card{padding:1.75rem}
+      .footer{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="https://learnclash.com/es/" class="logo" title="LearnClash - Aplicacion de aprendizaje competitivo">
+        <div class="logo-icon">LC</div>
+        <span>LearnClash Open Trivia</span>
+      </a>
+      <nav class="header-links">
+        <a href="https://learnclash.com/es/blog" title="Blog de LearnClash">Blog</a>
+        <a href="https://github.com/Pluxia-GmbH/learnclash-open-trivia" title="Ver codigo fuente en GitHub">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>100 <span>preguntas de trivia</span> gratuitas con respuestas</h1>
+    <p>Una base de datos verificada para noches de quiz, aulas y todos los que disfrutan aprendiendo algo nuevo. Cada pregunta incluye una explicacion de por que la respuesta sorprende a la gente.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">100</span><span class="stat-label">Preguntas</span></div>
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label">Categorias</span></div>
+      <div class="stat"><span class="stat-num" title="Creative Commons Atribucion 4.0">CC BY 4.0</span><span class="stat-label">Licencia</span></div>
+    </div>
+    <p style="font-size:.88rem;color:var(--text-muted)">Haz clic en cualquier pregunta para revelar la respuesta. <a href="#download">Descarga el conjunto de datos completo en JSON</a>.</p>
+  </section>
+
+  <div class="filters">
+    <div class="filter-row" id="filterRow"></div>
+    <div class="results-bar" id="resultsBar"></div>
+  </div>
+
+  <section class="questions">
+    <div class="q-grid" id="qGrid"></div>
+  </section>
+
+  <section class="about">
+    <div class="about-card">
+      <h2>Quieres mas de 10.000 preguntas sobre cualquier tema?</h2>
+      <p>LearnClash genera preguntas de quiz sobre cualquier tema imaginable, en todos los niveles de dificultad. Desafia a tus amigos a duelos 1v1, sube en el ranking ELO y retiene lo aprendido con repeticion espaciada.</p>
+      <a href="https://learnclash.com/es/" class="cta-btn">Prueba LearnClash gratis</a>
+    </div>
+  </section>
+
+  <section class="download-section" id="download">
+    <div class="download-card">
+      <h2>Descargar el conjunto de datos</h2>
+      <p>Usa estas preguntas en tus proyectos, aplicaciones o noches de quiz. Se agradece la atribucion (CC BY 4.0).</p>
+      <button class="dl-btn" onclick="downloadJSON()">Descargar JSON (100 preguntas)</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>&copy; 2026 <a href="https://learnclash.com/es/">LearnClash</a>. Bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</div>
+    <nav class="footer-links">
+      <a href="https://learnclash.com/es/blog">Blog</a>
+      <a href="https://learnclash.com/es/soporte">Soporte</a>
+      <a href="https://discord.gg/learnclash">Discord</a>
+    </nav>
+  </footer>
+
+<script>
+const questions = [
+  // ── Ciencia ──
+  {id:1,category:"Ciencia",q:"\u00BFCual es el planeta mas caliente de nuestro sistema solar?",a:"Venus",explain:"El instinto dice Mercurio porque esta mas cerca del Sol. Pero la densa atmosfera de CO\u2082 de Venus atrapa el calor tan agresivamente que la temperatura superficial alcanza los 470\u00B0C. Mercurio, sin atmosfera, no puede retener su calor."},
+  {id:2,category:"Ciencia",q:"\u00BFCuantos huesos tiene el cuerpo humano adulto?",a:"206",explain:"Los bebes nacen con alrededor de 270. Decenas se fusionan durante la infancia, por eso el recuento adulto queda en exactamente 206. El numero confunde a quienes recuerdan la cifra mas alta de la clase de biologia."},
+  {id:3,category:"Ciencia",q:"\u00BFCual es el gas mas abundante en la atmosfera terrestre?",a:"Nitrogeno (aproximadamente el 78 %)",explain:"El oxigeno acapara toda la atencion porque lo respiramos. El nitrogeno constituye mas de tres cuartas partes de cada respiracion y nadie lo nota."},
+  {id:4,category:"Ciencia",q:"\u00BFQue elemento tiene el simbolo quimico \u00ABAu\u00BB?",a:"Oro",explain:"Del latin \u00ABaurum\u00BB, que significa \u00ABamanecer brillante\u00BB. La mayoria de los simbolos quimicos corresponden a sus nombres comunes. El oro, la plata (Ag) y unos pocos mas rompen el patron."},
+  {id:5,category:"Ciencia",q:"\u00BFCual es el hueso mas pequeno del cuerpo humano?",a:"El estribo en el oido medio",explain:"Unos 3 mm de largo. Mas pequeno que un grano de arroz. Transmite las vibraciones sonoras al oido interno, y la mayoria de la gente nunca ha oido hablar de el."},
+  {id:6,category:"Ciencia",q:"\u00BFQue fuerza mantiene a los planetas en orbita alrededor del Sol?",a:"La gravedad",explain:"Parece obvio. Luego alguien dice \u00ABfuerza centrifuga\u00BB y de repente la mitad de la sala duda. La gravedad atrae a los planetas hacia dentro; su velocidad orbital impide que caigan. No se necesita ninguna fuerza hacia fuera."},
+  {id:7,category:"Ciencia",q:"\u00BFCuantos cromosomas tienen los seres humanos?",a:"46 (23 pares)",explain:"La trampa es el numero 23, que circula en la cultura popular. Es el numero de pares, no el total. Solo hay que duplicarlo."},
+  {id:8,category:"Ciencia",q:"\u00BFQue organo del cuerpo humano produce la insulina?",a:"El pancreas",explain:"Concretamente las celulas beta de los islotes de Langerhans. El higado se elige a menudo porque cumple muchas funciones metabolicas, pero la produccion de insulina corresponde exclusivamente al pancreas."},
+  {id:9,category:"Ciencia",q:"\u00BFCual es la formula quimica de la sal de mesa?",a:"NaCl (cloruro de sodio)",explain:"Una de las primeras formulas que se aprenden en quimica y una de las primeras que se olvidan. H\u2082O le roba el protagonismo."},
+  {id:10,category:"Ciencia",q:"\u00BFCual es la velocidad de la luz en el vacio?",a:"Aproximadamente 299.792 km/s",explain:"Todo el mundo conoce \u00ABla velocidad de la luz\u00BB como concepto. Pide el numero exacto y observa como se evapora la confianza. La aproximacion redondeada es 300.000 km/s, pero el valor preciso es 299.792.458 m/s."},
+  {id:11,category:"Ciencia",q:"\u00BFQue gas absorben las plantas de la atmosfera durante la fotosintesis?",a:"Dioxido de carbono (CO\u2082)",explain:"Bastante sencillo para un nino de primaria, pero hace tropezar a los adultos que piensan demasiado. El oxigeno es lo que las plantas liberan, no lo que absorben. La confusion funciona en ambas direcciones."},
+  {id:12,category:"Ciencia",q:"\u00BFCual es el simbolo quimico del potasio?",a:"K",explain:"Del latin \u00ABkalium\u00BB, a traves del arabe \u00ABal-qalyah\u00BB (ceniza vegetal). Los hispanohablantes esperan \u00ABP\u00BB o \u00ABPo\u00BB, pero P es fosforo y Po es polonio."},
+  {id:13,category:"Ciencia",q:"\u00BFQue porcentaje del cuerpo humano es agua?",a:"Aproximadamente el 60 %",explain:"Varia entre el 45 % y el 75 % segun la edad y la composicion corporal. El clasico \u00AB60 %\u00BB se aplica a un hombre adulto promedio. Los recien nacidos estan mas cerca del 75 %."},
+
+  // ── Geografia ──
+  {id:14,category:"Geografia",q:"\u00BFCual es el desierto mas grande del mundo?",a:"La Antartida",explain:"Casi todo el mundo dice el Sahara. Un desierto se define por la precipitacion, no por la temperatura. La Antartida recibe menos de 200 mm de precipitacion al ano y cubre 14 millones de km\u00B2, casi el doble del Sahara."},
+  {id:15,category:"Geografia",q:"\u00BFQue pais tiene mas husos horarios?",a:"Francia (12 husos horarios)",explain:"Los territorios de ultramar de Francia abarcan el globo: Polinesia Francesa, Nueva Caledonia, Reunion, Martinica y mas. Rusia, con 11 husos horarios en una masa terrestre continua, queda en segundo lugar."},
+  {id:16,category:"Geografia",q:"\u00BFCual es la capital de Australia?",a:"Canberra",explain:"Sidney y Melbourne compiten por todo en Australia, incluida la respuesta incorrecta a esta pregunta. Canberra se construyo como capital de compromiso porque las dos ciudades no podian ponerse de acuerdo."},
+  {id:17,category:"Geografia",q:"\u00BFCual es el punto mas profundo del oceano?",a:"La fosa Challenger en la fosa de las Marianas (unos 10.935 m)",explain:"Mas profundo que la altura del monte Everest. Solo cuatro personas han llegado al fondo. La presion alli abajo supera las 1.000 atmosferas."},
+  {id:18,category:"Geografia",q:"\u00BFQue continente tiene mas paises?",a:"Africa (54 paises)",explain:"Asia es mayor en superficie y poblacion, por eso se elige a menudo. Pero Africa tiene 54 estados soberanos reconocidos, superando los 49 de Asia."},
+  {id:19,category:"Geografia",q:"\u00BFCual es el lago mas profundo del mundo?",a:"El lago Baikal en Rusia (unos 1.642 m)",explain:"Contiene aproximadamente el 20 % del agua dulce no congelada de la superficie terrestre. Este unico lago contiene mas agua que los cinco Grandes Lagos juntos."},
+  {id:20,category:"Geografia",q:"\u00BFCual es la cordillera mas larga en tierra firme?",a:"Los Andes (unos 7.000 km)",explain:"Atraviesa siete paises sudamericanos. Los norteamericanos piensan en las Montanas Rocosas, los demas en el Himalaya. Ninguna se acerca en longitud."},
+  {id:21,category:"Geografia",q:"\u00BFCual es el pais mas pequeno del mundo por superficie?",a:"Ciudad del Vaticano (0,44 km\u00B2)",explain:"Cabe dentro de los limites de la ciudad de Roma. Monaco es el segundo mas pequeno con 2,02 km\u00B2, unas cinco veces mayor. Algunos confunden Monaco con el Vaticano porque ambos son microestados europeos."},
+  {id:22,category:"Geografia",q:"\u00BFQue estrecho separa Africa de Europa?",a:"El estrecho de Gibraltar",explain:"Solo 14,3 km de ancho en su punto mas estrecho. En un dia despejado se puede ver Marruecos desde Espana."},
+  {id:23,category:"Geografia",q:"\u00BFCual es el rio mas largo del mundo?",a:"El Nilo (aproximadamente 6.650 km)",explain:"El Amazonas le da seria competencia dependiendo de que afluentes se midan. Segun la mayoria de las mediciones aceptadas, el Nilo gana por un margen estrecho."},
+  {id:24,category:"Geografia",q:"\u00BFCual es el continente habitado mas seco?",a:"Australia",explain:"La Antartida es mas seca, pero \u00ABhabitado\u00BB hace la diferencia en esta pregunta. El interior de Australia es un vasto desierto, e incluso las costas pobladas son sorprendentemente aridas comparadas con otros continentes."},
+  {id:25,category:"Geografia",q:"\u00BFCual es el unico continente sin volcanes activos?",a:"Australia",explain:"Se encuentra en el centro de una placa tectonica en lugar de en sus bordes. Sin limites de placas, no hay actividad volcanica. La ultima erupcion en el continente australiano fue hace mas de 5.000 anos en el monte Gambier."},
+
+  // ── Historia ──
+  {id:26,category:"Historia",q:"\u00BFEn que ano cayo el Muro de Berlin?",a:"1989 (9 de noviembre)",explain:"1991 se menciona a menudo porque fue cuando se disolvio la Union Sovietica. El Muro cayo dos anos antes. Dos acontecimientos, misma epoca, constantemente intercambiados."},
+  {id:27,category:"Historia",q:"\u00BFQue civilizacion antigua construyo Machu Picchu?",a:"El Imperio inca",explain:"Los aztecas y los mayas son las respuestas incorrectas habituales. Las tres eran civilizaciones precolombinas americanas, pero solo los incas construyeron en los Andes peruanos."},
+  {id:28,category:"Historia",q:"\u00BFQue guerra duro de 1337 a 1453?",a:"La Guerra de los Cien Anos",explain:"Tecnicamente 116 anos. El nombre es una aproximacion redondeada que perduro. Se libro entre Inglaterra y Francia en una serie de conflictos con largas treguas entre ellos."},
+  {id:29,category:"Historia",q:"\u00BFQuien pinto el techo de la Capilla Sixtina?",a:"Miguel Angel (1508-1512)",explain:"Leonardo da Vinci es la respuesta reflejo para cualquier pregunta sobre arte renacentista. Miguel Angel paso cuatro anos pintandolo boca arriba. Se consideraba ante todo escultor y le molesto el encargo."},
+  {id:30,category:"Historia",q:"\u00BFQue imperio fue gobernado por Gengis Kan?",a:"El Imperio mongol",explain:"En su apogeo, el mayor imperio terrestre contiguo de la historia. Se extendia desde Corea hasta Hungria. Algunos adivinan el Imperio otomano o persa porque esos nombres les suenan mas grandes."},
+  {id:31,category:"Historia",q:"\u00BFEn que ano comenzo la Primera Guerra Mundial?",a:"1914",explain:"1939 se escapa de cualquiera cuyo cerebro completa automaticamente \u00ABGuerra Mundial\u00BB con la segunda. El asesinato del archiduque Francisco Fernando en junio de 1914 desencadeno la primera."},
+  {id:32,category:"Historia",q:"\u00BFCual fue la guerra mas corta de la historia?",a:"La guerra anglo-zanzibarena (1896), duro entre 38 y 45 minutos",explain:"Gran Bretana lanzo un ultimatum. Zanzibar no cumplio. La Royal Navy abrio fuego. Cuarenta y cinco minutos despues habia terminado. Apenas lo suficiente para una pausa para comer."},
+  {id:33,category:"Historia",q:"\u00BFQue tratado puso fin a la Primera Guerra Mundial?",a:"El Tratado de Versalles (firmado el 28 de junio de 1919)",explain:"Sus duras reparaciones contra Alemania se consideran ampliamente un factor que contribuyo a la Segunda Guerra Mundial. El armisticio del 11 de noviembre de 1918 detuvo los combates, pero Versalles puso fin formalmente a la guerra."},
+  {id:34,category:"Historia",q:"\u00BFComo se llamaba el barco en el que los peregrinos navegaron a America en 1620?",a:"El Mayflower",explain:"Sencillo para los estadounidenses. Sorprende a los jugadores internacionales. El viaje duro 66 dias y llevo a 102 pasajeros."},
+  {id:35,category:"Historia",q:"\u00BFQuien escribio el discurso \u00ABI Have a Dream\u00BB?",a:"Martin Luther King Jr. (pronunciado el 28 de agosto de 1963)",explain:"La parte del \u00ABsueno\u00BB fue en parte improvisada. King se aparto de su texto preparado, motivado por la cantante de gospel Mahalia Jackson que le grito: \u00ABTell them about the dream, Martin!\u00BB"},
+  {id:36,category:"Historia",q:"\u00BFQue maravilla antigua se encontraba en Alejandria, Egipto?",a:"El Faro (Pharos) de Alejandria",explain:"La Biblioteca de Alejandria es mas famosa, pero no era una de las Siete Maravillas del Mundo Antiguo. El Faro media unos 100 metros de altura y guio a los barcos durante siglos."},
+  {id:37,category:"Historia",q:"\u00BFQue civilizacion construyo la Gran Piramide de Guiza?",a:"El Antiguo Egipto (Cuarta Dinastia, Imperio Antiguo)",explain:"La Gran Piramide fue construida alrededor del 2560 a. C. para el faraon Keops. Fue la estructura mas alta hecha por el hombre durante mas de 3.800 anos."},
+
+  // ── Cultura general ──
+  {id:38,category:"Cultura general",q:"\u00BFCual es el organo mas grande del cuerpo humano?",a:"La piel",explain:"La gente piensa en el higado o los pulmones. La piel cubre unos 1,7 metros cuadrados en un adulto promedio y pesa alrededor de 3,6 kg. Dificil verla como un \u00ABorgano\u00BB cuando la llevas puesta."},
+  {id:39,category:"Cultura general",q:"\u00BFCuantas casillas tiene un tablero de ajedrez estandar?",a:"64 (8\u00D78)",explain:"Territorio de preguntas trampa. Si se cuentan todos los cuadrados posibles de todos los tamanos, la respuesta es 204. Pero un tablero estandar tiene 64 casillas individuales. La formulacion de la pregunta importa."},
+  {id:40,category:"Cultura general",q:"\u00BFQue representa la \u00ABE\u00BB en E = mc\u00B2?",a:"Energia",explain:"La ecuacion mas famosa de Einstein. La m es masa, c es la velocidad de la luz. La mayoria sabe que la ecuacion existe pero se queda en blanco cuando se pregunta que significa cada letra."},
+  {id:41,category:"Cultura general",q:"\u00BFCuantos dientes tiene un adulto humano tipico?",a:"32 (incluidas las muelas del juicio)",explain:"28 es la respuesta comun de quienes se han sacado las muelas del juicio y olvidan sumarlas de nuevo."},
+  {id:42,category:"Cultura general",q:"\u00BFCual es el idioma mas hablado del mundo por hablantes nativos?",a:"El mandarin",explain:"El ingles domina como segunda lengua, por eso parece la respuesta correcta. Solo por hablantes nativos, el mandarin lidera con mas de 900 millones."},
+  {id:43,category:"Cultura general",q:"\u00BFCual es el numero primo mas pequeno?",a:"2",explain:"Y el unico numero primo par. Muchos dicen 1, pero el 1 no es primo por convencion matematica. Un primo debe tener exactamente dos divisores distintos: 1 y el mismo. El 1 solo tiene un divisor."},
+  {id:44,category:"Cultura general",q:"\u00BFQue significa ADN?",a:"Acido desoxirribonucleico",explain:"\u00ABDesoxirribo-\u00BB es donde todos tropiezan. La parte \u00ABnucleico\u00BB se refiere al nucleo celular. Decir el nombre completo al primer intento es mas raro de lo que se cree."},
+  {id:45,category:"Cultura general",q:"\u00BFCuantas cuerdas tiene una guitarra estandar?",a:"6",explain:"Los bajos tienen 4, existen guitarras de doce cuerdas y los ukuleles tienen 4. La guitarra acustica o electrica estandar: seis cuerdas. Simple, pero las variantes generan dudas."},
+  {id:46,category:"Cultura general",q:"\u00BFCual es la unica letra que no aparece en ningun nombre de estado de EE. UU.?",a:"Q",explain:"X aparece en Texas y Nuevo Mexico. Z en Arizona. J en New Jersey. Pero Q? Ni un solo estado la usa."},
+  {id:47,category:"Cultura general",q:"\u00BFQuien invento el telefono?",a:"Alexander Graham Bell (patentado en 1876)",explain:"Antonio Meucci presento una solicitud para un dispositivo similar cinco anos antes, pero no pudo pagar la tarifa de renovacion de la patente. Elisha Gray presento su solicitud de patente el mismo dia que Bell. La historia es mas complicada que la version de los libros de texto."},
+  {id:48,category:"Cultura general",q:"\u00BFCual es el edificio mas alto del mundo?",a:"Burj Khalifa en Dubai (828 m)",explain:"Completado en 2010 y aun invicto en 2026. La Jeddah Tower en Arabia Saudita fue disenada para superarlo, pero lleva anos enfrentando retrasos en la construccion."},
+  {id:49,category:"Cultura general",q:"\u00BFEn que idioma se escribio principalmente el Antiguo Testamento de la Biblia?",a:"Hebreo (con algunas secciones en arameo)",explain:"El griego es la respuesta incorrecta comun, pero eso es el Nuevo Testamento. El Antiguo Testamento fue escrito principalmente en hebreo biblico, con partes de Daniel y Esdras en arameo."},
+  {id:50,category:"Cultura general",q:"\u00BFCuantos continentes hay?",a:"7",explain:"Depende de a quien le preguntes. El modelo de siete continentes (Africa, Antartida, Asia, Australia/Oceania, Europa, America del Norte, America del Sur) es estandar en los paises anglosajones. Algunos modelos cuentan 5 o 6 al unir Europa y Asia, o las Americas."},
+
+  // ── Deportes ──
+  {id:51,category:"Deportes",q:"\u00BFEn que deporte se usa el termino \u00ABlove\u00BB para significar cero?",a:"Tenis",explain:"Vendria del frances \u00ABl'oeuf\u00BB (huevo), porque un cero se parece a un huevo. Al menos esa es la teoria popular. Los linguistas no estan del todo convencidos."},
+  {id:52,category:"Deportes",q:"\u00BFCuanto mide un maraton?",a:"42,195 km (26 millas 385 yardas)",explain:"La distancia inusual data de los Juegos Olimpicos de Londres de 1908. El recorrido se extendio para que pudiera comenzar en el Castillo de Windsor y terminar frente al palco real. Esa extension arbitraria se convirtio en el estandar permanente."},
+  {id:53,category:"Deportes",q:"\u00BFQue pais ha ganado mas titulos de la Copa Mundial de la FIFA?",a:"Brasil (5 titulos)",explain:"Alemania e Italia tienen 4 cada uno. Argentina tiene 3. Las cinco victorias de Brasil (1958, 1962, 1970, 1994, 2002) son la referencia que todos persiguen."},
+  {id:54,category:"Deportes",q:"\u00BFCuantos hoyos tiene una ronda estandar de golf?",a:"18",explain:"El Old Course de St Andrews tenia originalmente 22. En 1764 combinaron varios hoyos cortos y quedaron 18, convirtiendose en el estandar. Puro accidente del diseno escoces de campos."},
+  {id:55,category:"Deportes",q:"\u00BFCual es el deporte nacional de Japon?",a:"El sumo",explain:"El beisbol es enormemente popular en Japon, por eso se menciona a menudo. Pero el sumo ostenta el titulo oficial de deporte nacional, arraigado en rituales sintoistas y siglos de tradicion."},
+  {id:56,category:"Deportes",q:"\u00BFQue representan los cinco anillos olimpicos?",a:"Los cinco continentes habitados",explain:"Africa, America, Asia, Europa y Oceania. Pierre de Coubertin los diseno en 1913. Los colores (azul, amarillo, negro, verde, rojo) se eligieron porque al menos uno aparece en cada bandera nacional."},
+  {id:57,category:"Deportes",q:"\u00BFCuantos puntos vale un touchdown en futbol americano?",a:"6",explain:"El intento de punto extra despues (que vale 1 o 2) crea la ilusion de que los touchdowns valen 7. El touchdown en si: seis puntos. Todo lo que sigue es una jugada aparte."},
+  {id:58,category:"Deportes",q:"\u00BFQue torneo de Grand Slam de tenis se juega en arcilla?",a:"Roland Garros (el Abierto de Francia)",explain:"Wimbledon es hierba, el US Open y el Abierto de Australia son pista dura. La arcilla ralentiza la pelota y produce botes mas altos, lo que favorece a los jugadores de fondo de pista."},
+  {id:59,category:"Deportes",q:"\u00BFCuantas carreras son un \u00ABcentury\u00BB en cricket?",a:"100",explain:"Evidente si sigues el cricket. Un completo misterio si no. Un doble century son 200, y quedarse en 99 es una de las cosas mas agonizantes del deporte."},
+  {id:60,category:"Deportes",q:"\u00BFCuantos jugadores tiene un equipo de futbol estandar en el campo?",a:"11",explain:"Igual que en cricket, hockey sobre cesped y futbol americano. El numero 11 aparece en distintos deportes con una regularidad sospechosa. Nadie lo planeo."},
+  {id:61,category:"Deportes",q:"\u00BFQue deporte se practica en Wimbledon?",a:"Tenis",explain:"Oficialmente \u00ABThe Championships, Wimbledon\u00BB. El torneo de tenis mas antiguo del mundo, fundado en 1877. El codigo de vestimenta de blanco sigue vigente."},
+  {id:62,category:"Deportes",q:"\u00BFQue atleta ha ganado mas medallas de oro olimpicas?",a:"Michael Phelps (23 medallas de oro)",explain:"Veintitres oros en cinco Juegos Olimpicos (2000-2016). El siguiente nadador tiene 9. Phelps tiene mas oros individuales que la mayoria de los paises en total."},
+
+  // ── Gastronomia ──
+  {id:63,category:"Gastronomia",q:"\u00BFQue fruta es el ingrediente principal del guacamole?",a:"Aguacate",explain:"Del nahuatl \u00ABahuacamolli\u00BB. Algunos dicen tomate porque la salsa se parece, pero el guacamole se basa en aguacate con limon, cilantro y sal."},
+  {id:64,category:"Gastronomia",q:"\u00BFCual es el ingrediente principal del hummus?",a:"Garbanzos",explain:"La palabra \u00ABhummus\u00BB significa literalmente \u00ABgarbanzos\u00BB en arabe. El tahini es el segundo ingrediente clave, pero los garbanzos hacen el trabajo pesado."},
+  {id:65,category:"Gastronomia",q:"\u00BFQue pais produce mas cafe en el mundo?",a:"Brasil",explain:"Ha sido el mayor productor durante mas de 150 anos. Produce aproximadamente un tercio del cafe mundial. Colombia y Vietnam quedan lejos en segundo y tercer lugar."},
+  {id:66,category:"Gastronomia",q:"\u00BFQue tipo de pasta tiene forma de orejitas?",a:"Orecchiette",explain:"Del italiano \u00ABorecchia\u00BB (oreja) mas el diminutivo \u00AB-ette\u00BB. Originaria de Apulia, en el sur de Italia. Su forma de pequena copa atrapa la salsa de maravilla."},
+  {id:67,category:"Gastronomia",q:"\u00BFQue le da al pan sus agujeros?",a:"El dioxido de carbono producido por la levadura durante la fermentacion",explain:"La levadura consume azucar y produce CO\u2082. El gas queda atrapado en la red de gluten y forma burbujas. Al hornear, las burbujas se fijan. Sin levadura, sin agujeros."},
+  {id:68,category:"Gastronomia",q:"\u00BFCual es la bebida mas consumida del mundo despues del agua?",a:"El te",explain:"Los bebedores de cafe estan absolutamente convencidos de que es el cafe. El te gana en volumen en China, India y el resto de Asia. El cafe domina Occidente pero no puede igualar el alcance global del te."},
+  {id:69,category:"Gastronomia",q:"\u00BFDe que animal proviene la carne de venado?",a:"El ciervo",explain:"La palabra suena lo suficientemente elegante como para que algunos adivinen animales exoticos. En frances antiguo, \u00ABvenaison\u00BB significaba \u00ABcarne de caza\u00BB de cualquier animal. El uso moderno lo ha restringido al ciervo."},
+  {id:70,category:"Gastronomia",q:"\u00BFQue fruto seco se usa para hacer mazapan?",a:"Almendras",explain:"Almendras molidas, azucar y a veces claras de huevo. Los pistachos y los anacardos son respuestas frecuentes, probablemente porque la dulzura del mazapan no sabe evidentemente a almendra."},
+  {id:71,category:"Gastronomia",q:"\u00BFEn que pais se origino el croissant?",a:"Austria",explain:"El kipferl, un pastel en forma de media luna, era austriaco. Los panaderos franceses lo refinaron despues con masa hojaldrada (mantequilla doblada en capas). Francia lo perfecciono, pero Austria lo creo."},
+  {id:72,category:"Gastronomia",q:"\u00BFCual es el ingrediente principal del tofu?",a:"Soja",explain:"La leche de soja se coagula y se prensa en bloques. El proceso es similar al de hacer queso. El arroz se adivina a menudo, probablemente porque el tofu aparece junto al arroz con mucha frecuencia."},
+  {id:73,category:"Gastronomia",q:"\u00BFDe que pais es originario el sushi?",a:"Japon",explain:"Aunque el concepto de conservar pescado en arroz fermentado se origino en el sudeste asiatico (probablemente en la actual China o Tailandia). Japon lo transformo en el plato fresco con arroz avinagrado que conocemos hoy."},
+  {id:74,category:"Gastronomia",q:"\u00BFQue especia le da al curry su color amarillo?",a:"La curcuma",explain:"El polvo de curry es una mezcla. El azafran tambien es amarillo, lo que causa confusion. Pero la curcuma es el pigmento principal en la mayoria de las mezclas de curry, y cuesta una fraccion del precio del azafran."},
+
+  // ── Mitologia ──
+  {id:75,category:"Mitologia",q:"\u00BFComo se llama el martillo de Thor en la mitologia nordica?",a:"Mj\u00F6lnir",explain:"Se pronuncia aproximadamente \u00ABMIOL-nir\u00BB. Las peliculas de Marvel hicieron famoso el nombre, pero escribirlo correctamente sigue siendo un desafio para la mayoria."},
+  {id:76,category:"Mitologia",q:"En la mitologia griega, \u00BFquien convertia a la gente en piedra con su mirada?",a:"Medusa",explain:"Una de las tres hermanas Gorgonas, y la unica mortal. Perseo la mato usando un escudo reflectante para evitar el contacto visual directo. Su imagen se convirtio en un simbolo protector en la Grecia antigua."},
+  {id:77,category:"Mitologia",q:"\u00BFQuien es el dios nordico de las travesuras?",a:"Loki",explain:"En realidad no es un dios en el sentido tradicional. Loki es un j\u00F6tunn (gigante) que vive entre los dioses Aesir. La version de Marvel lo convirtio en hermano de Thor; los mitos originales hacen su relacion mucho mas complicada."},
+  {id:78,category:"Mitologia",q:"En la mitologia griega, \u00BFcual era el unico punto debil de Aquiles?",a:"Su talon",explain:"Su madre Tetis lo sumergio en el rio Estigia para hacerlo invulnerable, pero lo sostuvo por el talon. Ese unico punto seco le costo todo. El tendon en la parte posterior del tobillo lleva su nombre."},
+  {id:79,category:"Mitologia",q:"\u00BFCual es el nombre del rio del olvido en la mitologia griega?",a:"El rio Lete",explain:"Beber de sus aguas borraba todos los recuerdos. Las almas de los muertos bebian antes de reencarnarse. El Estigia se menciona mas porque es mas famoso, pero el Estigia es el rio del odio, no del olvido."},
+  {id:80,category:"Mitologia",q:"\u00BFQuien era el dios romano de la guerra?",a:"Marte",explain:"El equivalente griego es Ares. Marte era mucho mas respetado en la cultura romana que Ares en la mitologia griega. Los romanos nombraron un planeta, un mes (marzo) y un campo (Campus Martius) en su honor."},
+  {id:81,category:"Mitologia",q:"En la mitologia griega, \u00BFquien volo demasiado cerca del Sol con alas de cera?",a:"Icaro",explain:"Su padre Dedalo construyo las alas y le advirtio. Icaro ignoro la advertencia. La historia es una parabola sobre la arrogancia, y se ha contado durante 3.000 anos porque la leccion nunca cala."},
+  {id:82,category:"Mitologia",q:"\u00BFQue criatura mitologica renace de sus propias cenizas?",a:"El Fenix",explain:"Aparece en las mitologias griega, egipcia y china en diversas formas. Su esperanza de vida varia segun la tradicion: 500 anos, 1.000 anos o 1.461 anos (vinculado al ciclo sotiaco en Egipto)."},
+  {id:83,category:"Mitologia",q:"En la mitologia nordica, \u00BFcomo se llama el arbol del mundo?",a:"Yggdrasil",explain:"Un fresno inmenso que conecta nueve mundos. Sus raices llegan a tres pozos, uno custodiado por un dragon. El nombre se traduce aproximadamente como \u00ABcaballo de Odin\u00BB, en referencia al autosacrificio de Odin al colgarse del arbol."},
+  {id:84,category:"Mitologia",q:"\u00BFQuien era la diosa griega de la sabiduria?",a:"Atenea",explain:"Tambien diosa de la guerra y la artesania. Surgio completamente armada de la cabeza de Zeus despues de que este se tragara a su madre embarazada, Metis. Atenas lleva su nombre."},
+  {id:85,category:"Mitologia",q:"En la mitologia griega, \u00BFquien es el rey de los dioses?",a:"Zeus",explain:"Derroco a su padre Cronos (quien a su vez habia derrocado a su padre Urano). Tres generaciones de drama familiar divino. Los romanos lo llamaban Jupiter."},
+  {id:86,category:"Mitologia",q:"\u00BFQue criatura de la mitologia egipcia tiene cuerpo de leon y cabeza humana?",a:"La Esfinge",explain:"La Gran Esfinge de Guiza es la mas famosa, pero las esfinges aparecen en complejos de templos egipcios por todas partes. Las esfinges griegas, en cambio, tenian alas y planteaban acertijos."},
+  {id:87,category:"Mitologia",q:"En la mitologia nordica, \u00BFque es el Ragnar\u00F6k?",a:"El fin del mundo profetizado (el crepusculo de los dioses)",explain:"No es solo destruccion. Despues del Ragnar\u00F6k, el mundo renace. Dos humanos sobreviven, la tierra surge del mar y un nuevo ciclo comienza. Es el apocalipsis mas la renovacion."},
+
+  // ── Cultura pop ──
+  {id:88,category:"Cultura pop",q:"\u00BFDe que metal ficticio esta hecho el escudo del Capitan America?",a:"Vibranium",explain:"El adamantium es cosa de Wolverine. El escudo del MCU es de vibranium puro de Wakanda. En los comics originales era una aleacion de vibranium y acero. Las peliculas lo simplificaron."},
+  {id:89,category:"Cultura pop",q:"En la saga de Harry Potter, \u00BFque posicion juega Harry en el Quidditch?",a:"Buscador",explain:"Atrapa la Snitch Dorada para terminar el partido. Los lectores de los libros lo saben al instante. Los que solo vieron las peliculas a veces lo confunden con Cazador porque las peliculas no explican bien las posiciones."},
+  {id:90,category:"Cultura pop",q:"\u00BFCual es el nombre del continente ficticio en Juego de Tronos?",a:"Poniente (Westeros)",explain:"Essos es el continente oriental donde Daenerys pasa la mayor parte de su tiempo. Se confunden porque la serie salta constantemente entre ambos."},
+  {id:91,category:"Cultura pop",q:"En Star Wars, \u00BFde que color es el sable de luz de Mace Windu?",a:"Morado",explain:"Samuel L. Jackson pidio especificamente un color unico para poder localizarse en las escenas de batalla. Todos los demas Jedi llevan azul o verde. Su hoja morada es unica en las peliculas."},
+  {id:92,category:"Cultura pop",q:"\u00BFCual es la pelicula mas taquillera de todos los tiempos (sin ajustar por inflacion)?",a:"Avatar (2009)",explain:"Titanic mantuvo el record durante 12 anos. Avatar lo tomo. Avengers: Endgame lo reclamo brevemente, luego el reestreno de Avatar recupero el primer puesto. Ajustando por inflacion, gana Lo que el viento se llevo."},
+  {id:93,category:"Cultura pop",q:"\u00BFComo se llama el caballo de Gandalf en El Senor de los Anillos?",a:"Sombragrís (Shadowfax)",explain:"Senor de todos los caballos de la Tierra Media, descendiente de Felarof. Los fans de los libros lo saben de memoria. Los fans de las peliculas recuerdan al caballo blanco pero no el nombre."},
+  {id:94,category:"Cultura pop",q:"\u00BFQue banda grabo el album \u00ABAbbey Road\u00BB?",a:"The Beatles",explain:"Publicado en 1969. La iconica foto del paso de peatones en la portada fue tomada en Abbey Road 3, Londres. Los turistas recrean la foto a diario, bloqueando el trafico."},
+  {id:95,category:"Cultura pop",q:"En la serie de videojuegos Mario, \u00BFcomo se llama el hermano de Mario?",a:"Luigi",explain:"Quiza la pregunta mas facil de toda esta base de datos. Y aun asi, bajo presion de tiempo en un quiz, al menos una persona se queda en blanco cada vez."},
+  {id:96,category:"Cultura pop",q:"\u00BFComo se llama el mayordomo de Batman?",a:"Alfred Pennyworth",explain:"Todo el mundo dice \u00ABAlfred\u00BB. Pocos recuerdan el apellido. Pennyworth ha sido la brujula moral de Batman desde 1943."},
+  {id:97,category:"Cultura pop",q:"\u00BFEn que serie de television aparece un personaje llamado Walter White?",a:"Breaking Bad",explain:"Bryan Cranston paso del padre gracioso de Malcolm en medio a ser el profesor de quimica mas aterrador de la television. El nombre del personaje suena deliberadamente corriente, esa era la intencion."},
+  {id:98,category:"Cultura pop",q:"\u00BFCual es el nombre de la escuela ficticia en la saga de Harry Potter?",a:"Hogwarts, Colegio de Magia y Hechiceria",explain:"La mayoria dice solo \u00ABHogwarts\u00BB. Dar el nombre oficial completo es el verdadero desafio."},
+  {id:99,category:"Cultura pop",q:"En Los Simpson, \u00BFcual es la marca de cerveza favorita de Homer?",a:"Duff Beer",explain:"Nunca producida comercialmente por los creadores de la serie (aunque han aparecido versiones no autorizadas en todo el mundo). El nombre parodia el branding generico de la cerveza estadounidense."},
+  {id:100,category:"Cultura pop",q:"\u00BFEn que ano se lanzo el Super Mario Bros. original?",a:"1985",explain:"Parece que deberia ser antes. El juego de Famicom/NES se lanzo en Japon en septiembre de 1985. No fue la primera aparicion de Mario (esa fue Donkey Kong en 1981), pero fue el juego que definio la franquicia."}
+];
+
+// Categorias con emoji
+const catMeta = {
+  "Ciencia":{emoji:"\uD83E\uDDEA"},
+  "Geografia":{emoji:"\uD83C\uDF0D"},
+  "Historia":{emoji:"\uD83C\uDFDB\uFE0F"},
+  "Cultura general":{emoji:"\uD83D\uDCA1"},
+  "Deportes":{emoji:"\u26BD"},
+  "Gastronomia":{emoji:"\uD83C\uDF7D\uFE0F"},
+  "Mitologia":{emoji:"\u2694\uFE0F"},
+  "Cultura pop":{emoji:"\uD83C\uDFAC"}
+};
+
+let activeFilter = "Todas";
+
+function getCategories() {
+  const cats = [...new Set(questions.map(q => q.category))];
+  return cats;
+}
+
+function renderFilters() {
+  const row = document.getElementById("filterRow");
+  const cats = getCategories();
+  const counts = {};
+  cats.forEach(c => counts[c] = questions.filter(q => q.category === c).length);
+
+  let html = `<button class="filter-btn active" data-cat="Todas" onclick="setFilter('Todas')">Todas<span class="filter-count">${questions.length}</span></button>`;
+  cats.forEach(c => {
+    const meta = catMeta[c] || {emoji:""};
+    html += `<button class="filter-btn" data-cat="${c}" onclick="setFilter('${c}')">${meta.emoji} ${c}<span class="filter-count">${counts[c]}</span></button>`;
+  });
+  row.innerHTML = html;
+}
+
+function setFilter(cat) {
+  activeFilter = cat;
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.cat === cat);
+  });
+  renderQuestions();
+}
+
+function toggleCard(id) {
+  const card = document.getElementById("q-" + id);
+  card.classList.toggle("open");
+}
+
+function renderQuestions() {
+  const grid = document.getElementById("qGrid");
+  const filtered = activeFilter === "Todas" ? questions : questions.filter(q => q.category === activeFilter);
+
+  let html = "";
+  filtered.forEach((q, i) => {
+    const meta = catMeta[q.category] || {emoji:""};
+    html += `
+      <article class="q-card" id="q-${q.id}" onclick="toggleCard(${q.id})">
+        <div class="q-top">
+          <div class="q-num">${q.id}</div>
+          <div class="q-body">
+            <div class="q-text">${q.q}</div>
+            <span class="q-category">${meta.emoji} ${q.category}</span>
+          </div>
+          <div class="q-toggle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="q-answer">
+          <div class="q-answer-inner">
+            <div class="q-answer-label">Respuesta</div>
+            <div class="q-answer-text">${q.a}</div>
+            <div class="q-explanation">${q.explain}</div>
+          </div>
+        </div>
+      </article>`;
+  });
+  grid.innerHTML = html;
+
+  document.getElementById("resultsBar").textContent =
+    activeFilter === "Todas"
+      ? `Mostrando las ${filtered.length} preguntas`
+      : `Mostrando ${filtered.length} preguntas en ${activeFilter}`;
+}
+
+function downloadJSON() {
+  const data = questions.map(q => ({
+    id: q.id,
+    category: q.category,
+    question: q.q,
+    answer: q.a,
+    explanation: q.explain
+  }));
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "learnclash-open-trivia-es.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Init
+renderFilters();
+renderQuestions();
+</script>
+
+</body>
+</html>
