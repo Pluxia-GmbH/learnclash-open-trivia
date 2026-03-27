@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 Free Trivia Questions with Answers | LearnClash Open Trivia</title>
+  <meta name="description" content="Free database of 100 curated trivia questions across 8 categories with verified answers and explanations. Open source under CC BY 4.0.">
+  <meta name="author" content="LearnClash">
+  <link rel="canonical" href="https://pluxia-gmbh.github.io/learnclash-open-trivia/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="100 Free Trivia Questions with Answers">
+  <meta property="og:description" content="Curated trivia database across 8 categories with verified answers and detailed explanations. Free to use, open source.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pluxia-gmbh.github.io/learnclash-open-trivia/">
+  <meta property="og:site_name" content="LearnClash">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="100 Free Trivia Questions with Answers | LearnClash">
+  <meta name="twitter:description" content="Curated trivia database across 8 categories. Open source, free to use.">
+
+  <!-- Schema.org Dataset -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "LearnClash Open Trivia Database",
+    "description": "100 curated trivia questions across 8 categories (Science, Geography, History, General Knowledge, Sports, Food and Drink, Mythology, Pop Culture) with verified answers and explanations. Designed for quiz nights, classrooms, and self-study.",
+    "url": "https://pluxia-gmbh.github.io/learnclash-open-trivia/",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": true,
+    "creator": {
+      "@type": "Organization",
+      "name": "LearnClash",
+      "url": "https://learnclash.com",
+      "description": "Competitive learning app for lifelong learners. Master any subject through 1v1 quiz duels."
+    },
+    "keywords": ["trivia questions", "quiz questions", "trivia with answers", "free trivia database", "open source trivia", "quiz night questions", "educational trivia"],
+    "datePublished": "2026-03-27",
+    "inLanguage": "en"
+  }
+  </script>
+
+  <!-- Schema.org Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "LearnClash",
+    "url": "https://learnclash.com",
+    "description": "Competitive learning app for lifelong learners. Master any subject through 1v1 quiz duels with spaced repetition and ELO ranking.",
+    "sameAs": [
+      "https://x.com/learnclash",
+      "https://www.facebook.com/learnclash",
+      "https://www.instagram.com/learnclash",
+      "https://www.threads.net/@learnclash",
+      "https://discord.gg/learnclash"
+    ]
+  }
+  </script>
+
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --primary:#5B4CDB;--primary-light:#7C6FE6;--primary-bg:#EDEAFC;
+      --accent:#00C9A7;--accent-dark:#00A88A;
+      --correct:#00B894;--correct-bg:#E8F8F5;
+      --bg:#F5F6FA;--card:#FFFFFF;--card-hover:#FAFBFF;
+      --text:#1A1A2E;--text-secondary:#555770;--text-muted:#8E90A6;
+      --border:#E4E5F1;--shadow:0 2px 12px rgba(91,76,219,0.08);
+      --radius:12px;--radius-sm:8px;
+      --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,sans-serif;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:var(--primary);text-decoration:none;transition:color .2s}
+    a:hover{color:var(--primary-light)}
+
+    /* Header */
+    .header{background:var(--card);border-bottom:1px solid var(--border);padding:1rem 0;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);background:rgba(255,255,255,0.95)}
+    .header-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.15rem;color:var(--text)}
+    .logo-icon{width:32px;height:32px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.85rem}
+    .header-links{display:flex;gap:1.25rem;font-size:.9rem}
+    .header-links a{color:var(--text-secondary);font-weight:500}
+    .header-links a:hover{color:var(--primary)}
+
+    /* Hero */
+    .hero{max-width:1100px;margin:0 auto;padding:3rem 1.5rem 2rem;text-align:center}
+    .hero h1{font-size:2.4rem;font-weight:800;line-height:1.15;margin-bottom:1rem;letter-spacing:-.02em}
+    .hero h1 span{color:var(--primary)}
+    .hero p{font-size:1.1rem;color:var(--text-secondary);max-width:640px;margin:0 auto 1.5rem;line-height:1.65}
+    .hero-stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+    .stat{display:flex;flex-direction:column;align-items:center}
+    .stat-num{font-size:1.8rem;font-weight:800;color:var(--primary)}
+    .stat-label{font-size:.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+
+    /* Filters */
+    .filters{max-width:1100px;margin:0 auto;padding:0 1.5rem 1.5rem;position:sticky;top:57px;z-index:90;background:var(--bg);padding-top:1rem}
+    .filter-row{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+    .filter-btn{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--border);background:var(--card);color:var(--text-secondary);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font);white-space:nowrap}
+    .filter-btn:hover{border-color:var(--primary-light);color:var(--primary)}
+    .filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .filter-count{margin-left:.3rem;opacity:.7;font-weight:400}
+    .results-bar{text-align:center;margin-top:.75rem;font-size:.85rem;color:var(--text-muted)}
+
+    /* Questions */
+    .questions{max-width:1100px;margin:0 auto;padding:0 1.5rem 3rem}
+    .q-grid{display:grid;grid-template-columns:1fr;gap:.75rem}
+    .q-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .25s;cursor:pointer}
+    .q-card:hover{border-color:var(--primary-light);box-shadow:var(--shadow);transform:translateY(-1px)}
+    .q-card.open{border-color:var(--accent)}
+    .q-top{padding:1.25rem 1.5rem;display:flex;gap:1rem;align-items:flex-start}
+    .q-num{min-width:2rem;height:2rem;border-radius:50%;background:var(--primary-bg);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0;margin-top:.1rem}
+    .q-card.open .q-num{background:var(--accent);color:#fff}
+    .q-body{flex:1}
+    .q-text{font-size:1.02rem;font-weight:600;line-height:1.5;color:var(--text)}
+    .q-category{display:inline-block;margin-top:.4rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--text-muted);background:var(--bg);padding:.15rem .55rem;border-radius:4px}
+    .q-toggle{min-width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;color:var(--text-muted);transition:transform .3s;flex-shrink:0;margin-top:.1rem}
+    .q-card.open .q-toggle{transform:rotate(180deg);color:var(--accent)}
+    .q-answer{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease}
+    .q-card.open .q-answer{max-height:300px}
+    .q-answer-inner{padding:0 1.5rem 1.25rem;padding-left:4.5rem}
+    .q-answer-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--correct);margin-bottom:.25rem}
+    .q-answer-text{font-size:1.05rem;font-weight:700;color:var(--correct);margin-bottom:.4rem}
+    .q-explanation{font-size:.9rem;color:var(--text-secondary);line-height:1.6}
+
+    /* About */
+    .about{max-width:800px;margin:0 auto;padding:2rem 1.5rem 3rem}
+    .about-card{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);border-radius:var(--radius);padding:2.5rem;color:#fff;text-align:center}
+    .about-card h2{font-size:1.6rem;font-weight:800;margin-bottom:.75rem}
+    .about-card p{font-size:1rem;line-height:1.65;opacity:.92;max-width:560px;margin:0 auto 1.5rem}
+    .cta-btn{display:inline-block;background:#fff;color:var(--primary);padding:.75rem 2rem;border-radius:999px;font-weight:700;font-size:1rem;transition:all .2s;box-shadow:0 4px 15px rgba(0,0,0,0.15)}
+    .cta-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.2);color:var(--primary)}
+
+    /* Download */
+    .download-section{max-width:800px;margin:0 auto;padding:0 1.5rem 3rem;text-align:center}
+    .download-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:2rem}
+    .download-card h2{font-size:1.3rem;font-weight:700;margin-bottom:.5rem}
+    .download-card p{color:var(--text-secondary);font-size:.95rem;margin-bottom:1.25rem}
+    .dl-btn{display:inline-block;background:var(--bg);color:var(--text);padding:.6rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:.9rem;border:1.5px solid var(--border);transition:all .2s;cursor:pointer;font-family:var(--font)}
+    .dl-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+    /* Footer */
+    .footer{max-width:1100px;margin:0 auto;padding:2rem 1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:var(--text-muted)}
+    .footer a{color:var(--text-secondary)}
+    .footer-links{display:flex;gap:1.25rem}
+
+    /* Mobile */
+    @media(max-width:640px){
+      .hero h1{font-size:1.7rem}
+      .hero p{font-size:.95rem}
+      .hero-stats{gap:1.25rem}
+      .stat-num{font-size:1.4rem}
+      .q-top{padding:1rem 1.1rem}
+      .q-answer-inner{padding-left:3.6rem;padding-right:1.1rem}
+      .header-links{gap:.75rem;font-size:.82rem}
+      .filter-btn{padding:.4rem .75rem;font-size:.8rem}
+      .filters{top:53px}
+      .about-card{padding:1.75rem}
+      .footer{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="https://learnclash.com" class="logo" title="LearnClash - Competitive Learning App">
+        <div class="logo-icon">LC</div>
+        <span>LearnClash Open Trivia</span>
+      </a>
+      <nav class="header-links">
+        <a href="https://learnclash.com/blog" title="LearnClash Blog">Blog</a>
+        <a href="https://github.com/Pluxia-GmbH/learnclash-open-trivia" title="View source on GitHub">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>100 Free <span>Trivia Questions</span> with Answers</h1>
+    <p>A curated, fact-checked trivia database for quiz nights, classrooms, and anyone who loves learning something new. Every question includes an explanation of why the answer surprises people.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">100</span><span class="stat-label">Questions</span></div>
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label">Categories</span></div>
+      <div class="stat"><span class="stat-num" title="Creative Commons Attribution 4.0">CC BY 4.0</span><span class="stat-label">License</span></div>
+    </div>
+    <p style="font-size:.88rem;color:var(--text-muted)">Click any question to reveal the answer. <a href="#download">Download the full dataset as JSON</a>.</p>
+  </section>
+
+  <div class="filters">
+    <div class="filter-row" id="filterRow"></div>
+    <div class="results-bar" id="resultsBar"></div>
+  </div>
+
+  <section class="questions">
+    <div class="q-grid" id="qGrid"></div>
+  </section>
+
+  <section class="about">
+    <div class="about-card">
+      <h2>Want 10,000+ Questions on Any Topic?</h2>
+      <p>LearnClash generates quiz questions on any subject you can imagine, at every difficulty level. Challenge friends to 1v1 duels, climb the ELO rankings, and actually retain what you learn through spaced repetition.</p>
+      <a href="https://learnclash.com" class="cta-btn">Try LearnClash Free</a>
+    </div>
+  </section>
+
+  <section class="download-section" id="download">
+    <div class="download-card">
+      <h2>Download the Dataset</h2>
+      <p>Use these questions in your own projects, apps, or quiz nights. Attribution appreciated (CC BY 4.0).</p>
+      <button class="dl-btn" onclick="downloadJSON()">Download JSON (100 questions)</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>&copy; 2026 <a href="https://learnclash.com">LearnClash</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</div>
+    <nav class="footer-links">
+      <a href="https://learnclash.com/blog">Blog</a>
+      <a href="https://learnclash.com/support">Support</a>
+      <a href="https://discord.gg/learnclash">Discord</a>
+    </nav>
+  </footer>
+
+<script>
+const questions = [
+  // ── Science ──
+  {id:1,category:"Science",q:"Which planet is the hottest in our solar system?",a:"Venus",explain:"Your gut says Mercury because it sits closest to the Sun. But Venus's thick CO₂ atmosphere traps heat so aggressively that surface temperatures hit 470\u00B0C. Mercury, with no atmosphere, can't hold onto its heat at all."},
+  {id:2,category:"Science",q:"How many bones does an adult human body have?",a:"206",explain:"Babies are born with roughly 270. Dozens fuse together during childhood, which is why the adult count lands at exactly 206. The number catches people who remember the higher figure from biology class."},
+  {id:3,category:"Science",q:"What is the most abundant gas in Earth's atmosphere?",a:"Nitrogen (about 78%)",explain:"Oxygen gets all the attention because we breathe it. Nitrogen makes up over three-quarters of every breath you take and you never notice it."},
+  {id:4,category:"Science",q:"Which element has the chemical symbol 'Au'?",a:"Gold",explain:"From the Latin 'aurum,' meaning 'shining dawn.' Most element symbols map obviously to their English names. Gold, silver (Ag), and a handful of others break the pattern."},
+  {id:5,category:"Science",q:"What is the smallest bone in the human body?",a:"The stapes (stirrup bone) in the middle ear",explain:"About 3 mm long. Smaller than a grain of rice. It transmits sound vibrations to the inner ear, and most people have never heard of it."},
+  {id:6,category:"Science",q:"What force keeps planets in orbit around the Sun?",a:"Gravity",explain:"Sounds obvious. Then someone says 'centrifugal force' and suddenly half the room is second-guessing themselves. Gravity pulls planets inward; their orbital velocity keeps them from falling in. No outward force needed."},
+  {id:7,category:"Science",q:"How many chromosomes do humans have?",a:"46 (23 pairs)",explain:"The trap here is the number 23, which floats around in pop culture. That's the number of pairs, not the total count. Double it."},
+  {id:8,category:"Science",q:"What organ in the human body produces insulin?",a:"The pancreas",explain:"Specifically the beta cells in the islets of Langerhans. The liver gets picked often because it handles so many metabolic functions, but insulin production belongs to the pancreas alone."},
+  {id:9,category:"Science",q:"What is the chemical formula for table salt?",a:"NaCl (sodium chloride)",explain:"One of the first formulas taught in chemistry and one of the first forgotten. H₂O steals the spotlight."},
+  {id:10,category:"Science",q:"What is the speed of light in a vacuum?",a:"Approximately 299,792 km/s",explain:"Everyone knows 'the speed of light' as a concept. Ask for the actual number and watch the confidence evaporate. The round approximation is 300,000 km/s, but the precise figure is 299,792,458 m/s."},
+  {id:11,category:"Science",q:"What gas do plants absorb from the atmosphere during photosynthesis?",a:"Carbon dioxide (CO₂)",explain:"Simple enough for a fifth grader, yet it trips adults who overthink it. Oxygen is what plants release, not what they absorb. The confusion runs both directions."},
+  {id:12,category:"Science",q:"What is the chemical symbol for potassium?",a:"K",explain:"From the Latin 'kalium,' via the Arabic 'al-qalyah' (plant ashes). English speakers expect 'P' or 'Po,' but P is phosphorus and Po is polonium."},
+  {id:13,category:"Science",q:"What percentage of the human body is water?",a:"About 60%",explain:"Ranges from 45% to 75% depending on age and body composition. The classic '60%' figure applies to an average adult male. Newborns are closer to 75%."},
+
+  // ── Geography ──
+  {id:14,category:"Geography",q:"What is the largest desert in the world?",a:"Antarctica",explain:"Nearly everyone says the Sahara. A desert is defined by precipitation, not temperature. Antarctica receives less than 200 mm of precipitation per year and covers 14 million km², making it almost twice the size of the Sahara."},
+  {id:15,category:"Geography",q:"Which country has the most time zones?",a:"France (12 time zones)",explain:"France's overseas territories span the globe: French Polynesia, New Caledonia, Réunion, Martinique, and more. Russia, with 11 time zones across one contiguous landmass, comes second."},
+  {id:16,category:"Geography",q:"What is the capital of Australia?",a:"Canberra",explain:"Sydney and Melbourne compete for everything in Australia, including the wrong answer to this question. Canberra was built as a compromise capital specifically because the two cities couldn't stop arguing."},
+  {id:17,category:"Geography",q:"What is the deepest point in the ocean?",a:"Challenger Deep in the Mariana Trench (about 10,935 m)",explain:"Deeper than Mount Everest is tall. Only four people have ever been to the bottom. The pressure down there is over 1,000 atmospheres."},
+  {id:18,category:"Geography",q:"Which continent has the most countries?",a:"Africa (54 countries)",explain:"Asia is bigger by area and population, so it gets picked often. But Africa has 54 recognized sovereign states, beating Asia's 49."},
+  {id:19,category:"Geography",q:"Which lake is the deepest in the world?",a:"Lake Baikal in Russia (about 1,642 m)",explain:"Contains roughly 20% of the world's unfrozen surface freshwater. That single lake holds more water than all five Great Lakes combined."},
+  {id:20,category:"Geography",q:"What is the longest mountain range on land?",a:"The Andes (about 7,000 km)",explain:"Runs through seven South American countries. The Rockies get picked by North Americans, the Himalayas by everyone else. Neither comes close in length."},
+  {id:21,category:"Geography",q:"What is the smallest country in the world by area?",a:"Vatican City (0.44 km²)",explain:"Fits inside Rome's city limits. Monaco is the second smallest at 2.02 km², roughly five times larger. Some people confuse Monaco with Vatican City because both are European microstates."},
+  {id:22,category:"Geography",q:"Which strait separates Africa from Europe?",a:"The Strait of Gibraltar",explain:"Only 14.3 km wide at its narrowest point. On a clear day you can see Morocco from Spain."},
+  {id:23,category:"Geography",q:"Which river is the longest in the world?",a:"The Nile (approximately 6,650 km)",explain:"The Amazon gives it a serious fight depending on which tributaries you measure. By most accepted measurements, the Nile still wins by a narrow margin."},
+  {id:24,category:"Geography",q:"What is the driest inhabited continent?",a:"Australia",explain:"Antarctica is drier, but 'inhabited' does the heavy lifting in this question. Australia's interior is vast desert, and even the populated coasts are surprisingly arid compared to other continents."},
+  {id:25,category:"Geography",q:"What is the only continent with no active volcanoes?",a:"Australia",explain:"Sits in the middle of a tectonic plate rather than at its edges. No plate boundaries, no volcanic activity. The last eruption on the Australian mainland was over 5,000 years ago at Mount Gambier."},
+
+  // ── History ──
+  {id:26,category:"History",q:"In what year did the Berlin Wall fall?",a:"1989 (November 9)",explain:"1991 gets picked often because that's when the Soviet Union dissolved. The Wall came down two years earlier. Two events, same era, constantly swapped."},
+  {id:27,category:"History",q:"What ancient civilization built Machu Picchu?",a:"The Inca Empire",explain:"The Aztecs and Maya are the usual wrong answers. All three were pre-Columbian American civilizations, but only the Incas built in the Andes mountains of Peru."},
+  {id:28,category:"History",q:"Which war lasted from 1337 to 1453?",a:"The Hundred Years' War",explain:"Technically 116 years. The name is a round approximation that stuck. It was fought between England and France in a series of conflicts with long truces between them."},
+  {id:29,category:"History",q:"Who painted the ceiling of the Sistine Chapel?",a:"Michelangelo (1508-1512)",explain:"Leonardo da Vinci is the reflex answer for any Renaissance art question. Michelangelo spent four years on his back painting it. He considered himself a sculptor first and resented the commission."},
+  {id:30,category:"History",q:"Which empire was ruled by Genghis Khan?",a:"The Mongol Empire",explain:"At its peak, the largest contiguous land empire in history. Stretched from Korea to Hungary. People sometimes guess the Ottoman or Persian Empire because those names feel bigger."},
+  {id:31,category:"History",q:"In what year did World War I begin?",a:"1914",explain:"1939 gets blurted out by anyone whose brain auto-completes 'World War' with the second one. The assassination of Archduke Franz Ferdinand in June 1914 triggered the first."},
+  {id:32,category:"History",q:"What was the shortest war in history?",a:"The Anglo-Zanzibar War (1896), lasting about 38-45 minutes",explain:"Britain issued an ultimatum. Zanzibar didn't comply. The Royal Navy opened fire. Forty-five minutes later it was over. Barely long enough for a lunch break."},
+  {id:33,category:"History",q:"Which treaty ended World War I?",a:"The Treaty of Versailles (signed June 28, 1919)",explain:"Its harsh reparations against Germany are widely considered a contributing factor to World War II. The Armistice of November 11, 1918 stopped the fighting, but Versailles formally ended the war."},
+  {id:34,category:"History",q:"What was the name of the ship the Pilgrims sailed to America in 1620?",a:"The Mayflower",explain:"Straightforward for Americans. Catches international players off guard. The voyage took 66 days and carried 102 passengers."},
+  {id:35,category:"History",q:"Who wrote the 'I Have a Dream' speech?",a:"Martin Luther King Jr. (delivered August 28, 1963)",explain:"The 'dream' section was partially improvised. King departed from his prepared text, prompted by gospel singer Mahalia Jackson calling out 'Tell them about the dream, Martin!'"},
+  {id:36,category:"History",q:"What ancient wonder was located in Alexandria, Egypt?",a:"The Lighthouse (Pharos) of Alexandria",explain:"The Library of Alexandria is more famous, but it wasn't one of the Seven Wonders of the Ancient World. The Lighthouse stood roughly 100 meters tall and guided ships for centuries."},
+  {id:37,category:"History",q:"What civilization built the Great Pyramid of Giza?",a:"Ancient Egypt (Fourth Dynasty, Old Kingdom)",explain:"The Great Pyramid was built around 2560 BCE for Pharaoh Khufu. It remained the tallest man-made structure on Earth for over 3,800 years."},
+
+  // ── General Knowledge ──
+  {id:38,category:"General Knowledge",q:"What is the largest organ in the human body?",a:"The skin",explain:"People reach for the liver or lungs. The skin covers about 1.7 square meters on an average adult and weighs around 3.6 kg. Hard to see it as an 'organ' when you're wearing it."},
+  {id:39,category:"General Knowledge",q:"How many squares are on a standard chessboard?",a:"64 (8\u00D78)",explain:"Trick question territory. If you count all possible squares of all sizes, the answer is 204. But a standard board has 64 individual squares. The question's phrasing matters."},
+  {id:40,category:"General Knowledge",q:"What does the 'E' stand for in E = mc\u00B2?",a:"Energy",explain:"Einstein's most famous equation. The m is mass, c is the speed of light. Most people know the equation exists but freeze when asked what each letter represents."},
+  {id:41,category:"General Knowledge",q:"How many teeth does a typical adult human have?",a:"32 (including wisdom teeth)",explain:"28 is the common answer from people who've had their wisdom teeth removed and forgot to add them back."},
+  {id:42,category:"General Knowledge",q:"What is the most spoken language in the world by native speakers?",a:"Mandarin Chinese",explain:"English dominates as a second language, which is why it feels like the right answer. By native speakers alone, Mandarin leads with over 900 million."},
+  {id:43,category:"General Knowledge",q:"What is the smallest prime number?",a:"2",explain:"And the only even prime. People say 1, but 1 is not prime by mathematical convention. A prime must have exactly two distinct factors: 1 and itself. The number 1 has only one factor."},
+  {id:44,category:"General Knowledge",q:"What does DNA stand for?",a:"Deoxyribonucleic acid",explain:"'Deoxyribo-' is where everyone stumbles. The 'nucleic' part refers to the cell nucleus. Getting the full name right on the first try is rarer than you'd think."},
+  {id:45,category:"General Knowledge",q:"How many strings does a standard guitar have?",a:"6",explain:"Bass guitars have 4, twelve-string guitars exist, and ukuleles have 4. The standard acoustic or electric guitar: six strings. Simple, but the variations cause hesitation."},
+  {id:46,category:"General Knowledge",q:"What is the only letter that doesn't appear in any US state name?",a:"Q",explain:"X appears in Texas and New Mexico. Z in Arizona. J in New Jersey. But Q? Not a single state uses it."},
+  {id:47,category:"General Knowledge",q:"Who invented the telephone?",a:"Alexander Graham Bell (patented 1876)",explain:"Antonio Meucci filed a caveat for a similar device five years earlier but couldn't afford the patent renewal fee. Elisha Gray filed his patent application the same day as Bell. The history is messier than the textbook version."},
+  {id:48,category:"General Knowledge",q:"What is the tallest building in the world?",a:"Burj Khalifa in Dubai (828 m / 2,717 ft)",explain:"Completed in 2010 and still unbeaten in 2026. The Jeddah Tower in Saudi Arabia was designed to surpass it but has faced construction delays for years."},
+  {id:49,category:"General Knowledge",q:"In what language was the Bible's Old Testament primarily written?",a:"Hebrew (with some sections in Aramaic)",explain:"Greek is the common wrong answer, but that's the New Testament. The Old Testament was written primarily in Biblical Hebrew, with portions of Daniel and Ezra in Aramaic."},
+  {id:50,category:"General Knowledge",q:"How many continents are there?",a:"7",explain:"Depends on who you ask. The seven-continent model (Africa, Antarctica, Asia, Australia/Oceania, Europe, North America, South America) is standard in English-speaking countries. Some models count 5 or 6 by merging Europe and Asia, or the Americas."},
+
+  // ── Sports ──
+  {id:51,category:"Sports",q:"In which sport is the term 'love' used to mean zero?",a:"Tennis",explain:"Comes from the French word 'l'oeuf' (egg), because a zero looks like an egg. At least, that's the popular theory. Linguists aren't fully convinced."},
+  {id:52,category:"Sports",q:"How long is a marathon?",a:"42.195 km (26 miles 385 yards)",explain:"The odd distance dates back to the 1908 London Olympics. The course was extended so it could start at Windsor Castle and finish in front of the royal box. That arbitrary extension became the permanent standard."},
+  {id:53,category:"Sports",q:"Which country has won the most FIFA World Cup titles?",a:"Brazil (5 titles)",explain:"Germany and Italy have 4 each. Argentina has 3. Brazil's five wins (1958, 1962, 1970, 1994, 2002) are the benchmark everyone chases."},
+  {id:54,category:"Sports",q:"How many holes are in a standard round of golf?",a:"18",explain:"The Old Course at St Andrews originally had 22. In 1764 they combined several short holes, landing on 18, and it became the standard. Pure accident of Scottish course design."},
+  {id:55,category:"Sports",q:"What is the national sport of Japan?",a:"Sumo wrestling",explain:"Baseball is wildly popular in Japan, which is why it gets picked. But sumo holds the official title of national sport, rooted in Shinto ritual and centuries of tradition."},
+  {id:56,category:"Sports",q:"In the Olympics, what do the five rings represent?",a:"The five inhabited continents",explain:"Africa, the Americas, Asia, Europe, and Oceania. Pierre de Coubertin designed them in 1913. The colors (blue, yellow, black, green, red) were chosen because at least one appears in every nation's flag."},
+  {id:57,category:"Sports",q:"How many points is a touchdown worth in American football?",a:"6",explain:"The extra point attempt after (worth 1 or 2) creates the illusion that touchdowns are worth 7. The touchdown itself: six points. Everything after is a separate play."},
+  {id:58,category:"Sports",q:"Which Grand Slam tennis tournament is played on clay courts?",a:"The French Open (Roland Garros)",explain:"Wimbledon is grass, the US and Australian Opens are hard court. Clay slows the ball and produces higher bounces, which favors baseline players."},
+  {id:59,category:"Sports",q:"In cricket, how many runs is a 'century'?",a:"100",explain:"Straightforward if you follow cricket. Complete mystery if you don't. A double century is 200, and a score of 99 is among the most agonizing things in the sport."},
+  {id:60,category:"Sports",q:"How many players are on a standard soccer team on the field?",a:"11",explain:"Same as cricket, field hockey, and American football. The number 11 shows up across sports with suspicious regularity. Nobody planned this."},
+  {id:61,category:"Sports",q:"What sport is played at Wimbledon?",a:"Tennis",explain:"Formally 'The Championships, Wimbledon.' The oldest tennis tournament in the world, established in 1877. The all-white dress code still applies."},
+  {id:62,category:"Sports",q:"Which athlete has won the most Olympic gold medals?",a:"Michael Phelps (23 gold medals)",explain:"Twenty-three golds across five Olympic Games (2000-2016). The next closest swimmer has 9. Phelps has more individual golds than most countries have golds total."},
+
+  // ── Food & Drink ──
+  {id:63,category:"Food & Drink",q:"What fruit is the main ingredient in guacamole?",a:"Avocado",explain:"From the Nahuatl word 'ahuacamolli.' Some people say tomato because salsa looks similar, but guacamole is avocado-based with lime, cilantro, and salt."},
+  {id:64,category:"Food & Drink",q:"What is the main ingredient in hummus?",a:"Chickpeas (garbanzo beans)",explain:"The word 'hummus' literally means 'chickpeas' in Arabic. Tahini is the second key ingredient, but chickpeas do the heavy lifting."},
+  {id:65,category:"Food & Drink",q:"Which country produces the most coffee in the world?",a:"Brazil",explain:"Has been the top producer for over 150 years. Produces roughly a third of the world's coffee. Colombia and Vietnam are distant second and third."},
+  {id:66,category:"Food & Drink",q:"What type of pasta is shaped like little ears?",a:"Orecchiette",explain:"From the Italian 'orecchia' (ear) plus the diminutive '-ette.' Originates from Puglia in southern Italy. The small cup shape catches sauce beautifully."},
+  {id:67,category:"Food & Drink",q:"What gives bread its holes?",a:"Carbon dioxide produced by yeast during fermentation",explain:"Yeast eats sugar and produces CO₂ gas. The gas gets trapped in the gluten network, creating bubbles. When the bread bakes, the bubbles set in place. No yeast, no holes."},
+  {id:68,category:"Food & Drink",q:"What is the most consumed beverage in the world after water?",a:"Tea",explain:"Coffee drinkers are absolutely certain it's coffee. Tea wins by volume across China, India, and the rest of Asia. Coffee dominates the West but can't match tea's global reach."},
+  {id:69,category:"Food & Drink",q:"From which animal does venison come?",a:"Deer",explain:"The word sounds fancy enough that people guess exotic animals. In Old French, 'venaison' meant 'hunted meat' from any animal. Modern English narrowed it to deer."},
+  {id:70,category:"Food & Drink",q:"What nut is used to make marzipan?",a:"Almonds",explain:"Ground almonds, sugar, and sometimes egg whites. Pistachios and cashews are common guesses, probably because marzipan's sweetness doesn't taste obviously almond-like."},
+  {id:71,category:"Food & Drink",q:"In which country did the croissant originate?",a:"Austria",explain:"The kipferl, a crescent-shaped pastry, was Austrian. French bakers later refined it with laminated dough (butter folded into layers). France perfected it, but Austria created it."},
+  {id:72,category:"Food & Drink",q:"What is the primary ingredient in tofu?",a:"Soybeans",explain:"Soy milk is coagulated and pressed into blocks. The process is similar to cheese-making. Rice gets guessed often, probably because tofu appears alongside rice so frequently."},
+  {id:73,category:"Food & Drink",q:"What country is the origin of sushi?",a:"Japan",explain:"Though the concept of preserving fish in fermented rice originated in Southeast Asia (likely modern-day China or Thailand). Japan transformed it into the fresh, vinegared-rice dish we know today."},
+  {id:74,category:"Food & Drink",q:"What spice gives curry its yellow color?",a:"Turmeric",explain:"Curry powder is a blend. Saffron is yellow too, which causes confusion. But turmeric is the workhorse pigment in most curry blends, and it costs a fraction of saffron's price."},
+
+  // ── Mythology ──
+  {id:75,category:"Mythology",q:"What is the name of Thor's hammer in Norse mythology?",a:"Mj\u00F6lnir",explain:"Pronounced roughly 'MYOL-nir.' Marvel movies made the name famous, but spelling it correctly still trips up most people."},
+  {id:76,category:"Mythology",q:"In Greek mythology, who turned people to stone with her gaze?",a:"Medusa",explain:"One of three Gorgon sisters, and the only mortal one. Perseus killed her by using a mirrored shield to avoid direct eye contact. Her image became a protective symbol in ancient Greece."},
+  {id:77,category:"Mythology",q:"Who is the Norse god of mischief?",a:"Loki",explain:"Not actually a god in the traditional sense. Loki is a j\u00F6tunn (giant) who lives among the Aesir gods. The Marvel version made him Thor's brother; the original myths make their relationship much more complicated."},
+  {id:78,category:"Mythology",q:"In Greek mythology, what was Achilles' only weakness?",a:"His heel",explain:"His mother Thetis dipped him in the River Styx for invulnerability but held him by the heel. That one dry spot cost him everything. The tendon in the back of your ankle is named after him."},
+  {id:79,category:"Mythology",q:"What is the name of the underworld river of forgetfulness in Greek mythology?",a:"The River Lethe",explain:"Drinking from Lethe erased all memories. Dead souls drank before reincarnation. The Styx gets picked because it's more famous, but the Styx is the river of hatred, not forgetfulness."},
+  {id:80,category:"Mythology",q:"Who was the Roman god of war?",a:"Mars",explain:"The Greek equivalent is Ares. Mars was far more respected in Roman culture than Ares was in Greek mythology. The Romans named a planet, a month (March), and a field (Campus Martius) after him."},
+  {id:81,category:"Mythology",q:"In Greek mythology, who flew too close to the Sun with wax wings?",a:"Icarus",explain:"His father Daedalus built the wings and warned him. Icarus ignored the warning. The story is a parable about hubris, and it's been retold for 3,000 years because the lesson never sticks."},
+  {id:82,category:"Mythology",q:"What mythological creature is reborn from its own ashes?",a:"The Phoenix",explain:"Appears in Greek, Egyptian, and Chinese mythology in various forms. The lifespan varies by tradition: 500 years, 1,000 years, or 1,461 years (tied to the Sothic cycle in Egypt)."},
+  {id:83,category:"Mythology",q:"In Norse mythology, what is the name of the world tree?",a:"Yggdrasil",explain:"An immense ash tree connecting nine worlds. Its roots reach into three wells, one guarded by a dragon. The name roughly translates to 'Odin's horse,' referring to Odin's self-sacrifice by hanging from the tree."},
+  {id:84,category:"Mythology",q:"Who was the Greek goddess of wisdom?",a:"Athena",explain:"Also the goddess of warfare and crafts. She sprang fully armored from Zeus's forehead after he swallowed her pregnant mother Metis. Athens is named after her."},
+  {id:85,category:"Mythology",q:"In Greek mythology, who is the king of the gods?",a:"Zeus",explain:"Overthrew his father Kronos (who had overthrown his father Ouranos). Three generations of divine family drama. The Romans called him Jupiter."},
+  {id:86,category:"Mythology",q:"What creature in Egyptian mythology has the body of a lion and the head of a human?",a:"The Sphinx",explain:"The Great Sphinx at Giza is the most famous, but sphinxes appear across Egyptian temple complexes. Greek sphinxes, by contrast, had wings and asked riddles."},
+  {id:87,category:"Mythology",q:"In Norse mythology, what is Ragnar\u00F6k?",a:"The prophesied end of the world (the twilight of the gods)",explain:"Not just destruction. After Ragnar\u00F6k, the world is reborn. Two humans survive, the earth rises from the sea, and a new cycle begins. It's apocalypse plus renewal."},
+
+  // ── Pop Culture ──
+  {id:88,category:"Pop Culture",q:"What fictional metal is Captain America's shield made from?",a:"Vibranium",explain:"Adamantium is Wolverine's thing. The MCU shield is pure vibranium from Wakanda. In the original comics, it was a vibranium-steel alloy. The movies simplified it."},
+  {id:89,category:"Pop Culture",q:"In the Harry Potter series, what position does Harry play in Quidditch?",a:"Seeker",explain:"Catches the Golden Snitch to end the game. Book readers nail this instantly. Film-only fans sometimes confuse it with Chaser because the movies don't explain the positions well."},
+  {id:90,category:"Pop Culture",q:"What is the name of the fictional continent in Game of Thrones?",a:"Westeros",explain:"Essos is the eastern continent where Daenerys spends most of her time. People mix them up because the show bounces between both constantly."},
+  {id:91,category:"Pop Culture",q:"In Star Wars, what color is Mace Windu's lightsaber?",a:"Purple",explain:"Samuel L. Jackson specifically requested a unique color so he could spot himself in battle scenes. Every other Jedi carries blue or green. His purple blade is one of a kind in the films."},
+  {id:92,category:"Pop Culture",q:"What is the highest-grossing film of all time (not adjusted for inflation)?",a:"Avatar (2009)",explain:"Titanic held the record for 12 years. Avatar took it. Avengers: Endgame briefly claimed it, then Avatar's re-release reclaimed the top spot. Gone with the Wind wins when adjusted for inflation."},
+  {id:93,category:"Pop Culture",q:"In The Lord of the Rings, what is the name of Gandalf's horse?",a:"Shadowfax",explain:"Lord of all horses in Middle-earth, descended from Felaróf. Book fans know this cold. Movie fans remember the white horse but not the name."},
+  {id:94,category:"Pop Culture",q:"What band recorded the album 'Abbey Road'?",a:"The Beatles",explain:"Released in 1969. The iconic crosswalk photo on the cover is at 3 Abbey Road, London. Tourists still recreate the photo daily, blocking traffic."},
+  {id:95,category:"Pop Culture",q:"In the Mario video game series, what is Mario's brother's name?",a:"Luigi",explain:"Might be the easiest question in this entire database. And yet, under time pressure in a quiz, at least one person blanks on it every time."},
+  {id:96,category:"Pop Culture",q:"What is the name of Batman's butler?",a:"Alfred Pennyworth",explain:"Everyone says 'Alfred.' Few remember the surname. Pennyworth has been Batman's moral compass since 1943."},
+  {id:97,category:"Pop Culture",q:"Which TV show features a character named Walter White?",a:"Breaking Bad",explain:"Bryan Cranston went from the goofy dad in Malcolm in the Middle to the most terrifying chemistry teacher on television. The character's name sounds deliberately ordinary, which was the point."},
+  {id:98,category:"Pop Culture",q:"What is the name of the fictional school in the Harry Potter series?",a:"Hogwarts School of Witchcraft and Wizardry",explain:"Most people say just 'Hogwarts.' Getting the full official name right is the real challenge. It's 'Witchcraft AND Wizardry,' not 'of Magic' or 'for Wizards.'"},
+  {id:99,category:"Pop Culture",q:"In The Simpsons, what is Homer's favorite beer brand?",a:"Duff Beer",explain:"Never commercially produced by the show's creators (though unauthorized versions have appeared worldwide). The name parodies generic American beer branding."},
+  {id:100,category:"Pop Culture",q:"What year was the original Super Mario Bros. released?",a:"1985",explain:"Feels like it should be earlier. The Famicom/NES game launched in Japan in September 1985. It wasn't Mario's first appearance (that was Donkey Kong in 1981), but it was the game that defined the franchise."}
+];
+
+// Categories with emoji
+const catMeta = {
+  "Science":{emoji:"\uD83E\uDDEA"},
+  "Geography":{emoji:"\uD83C\uDF0D"},
+  "History":{emoji:"\uD83C\uDFDB\uFE0F"},
+  "General Knowledge":{emoji:"\uD83D\uDCA1"},
+  "Sports":{emoji:"\u26BD"},
+  "Food & Drink":{emoji:"\uD83C\uDF7D\uFE0F"},
+  "Mythology":{emoji:"\u2694\uFE0F"},
+  "Pop Culture":{emoji:"\uD83C\uDFAC"}
+};
+
+let activeFilter = "All";
+
+function getCategories() {
+  const cats = [...new Set(questions.map(q => q.category))];
+  return cats;
+}
+
+function renderFilters() {
+  const row = document.getElementById("filterRow");
+  const cats = getCategories();
+  const counts = {};
+  cats.forEach(c => counts[c] = questions.filter(q => q.category === c).length);
+
+  let html = `<button class="filter-btn active" data-cat="All" onclick="setFilter('All')">All<span class="filter-count">${questions.length}</span></button>`;
+  cats.forEach(c => {
+    const meta = catMeta[c] || {emoji:""};
+    html += `<button class="filter-btn" data-cat="${c}" onclick="setFilter('${c}')">${meta.emoji} ${c}<span class="filter-count">${counts[c]}</span></button>`;
+  });
+  row.innerHTML = html;
+}
+
+function setFilter(cat) {
+  activeFilter = cat;
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.cat === cat);
+  });
+  renderQuestions();
+}
+
+function toggleCard(id) {
+  const card = document.getElementById("q-" + id);
+  card.classList.toggle("open");
+}
+
+function renderQuestions() {
+  const grid = document.getElementById("qGrid");
+  const filtered = activeFilter === "All" ? questions : questions.filter(q => q.category === activeFilter);
+
+  let html = "";
+  filtered.forEach((q, i) => {
+    const meta = catMeta[q.category] || {emoji:""};
+    html += `
+      <article class="q-card" id="q-${q.id}" onclick="toggleCard(${q.id})">
+        <div class="q-top">
+          <div class="q-num">${q.id}</div>
+          <div class="q-body">
+            <div class="q-text">${q.q}</div>
+            <span class="q-category">${meta.emoji} ${q.category}</span>
+          </div>
+          <div class="q-toggle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="q-answer">
+          <div class="q-answer-inner">
+            <div class="q-answer-label">Answer</div>
+            <div class="q-answer-text">${q.a}</div>
+            <div class="q-explanation">${q.explain}</div>
+          </div>
+        </div>
+      </article>`;
+  });
+  grid.innerHTML = html;
+
+  document.getElementById("resultsBar").textContent =
+    activeFilter === "All"
+      ? `Showing all ${filtered.length} questions`
+      : `Showing ${filtered.length} questions in ${activeFilter}`;
+}
+
+function downloadJSON() {
+  const data = questions.map(q => ({
+    id: q.id,
+    category: q.category,
+    question: q.q,
+    answer: q.a,
+    explanation: q.explain
+  }));
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "learnclash-open-trivia.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Init
+renderFilters();
+renderQuestions();
+</script>
+
+</body>
+</html>

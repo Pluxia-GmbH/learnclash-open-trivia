@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pluxia-gmbh.github.io/learnclash-open-trivia/sitemap.xml
